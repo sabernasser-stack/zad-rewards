@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zad — rewards at the roastery</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Zad home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#1f3b32"/><path d="M10 21c0-5 3-9 8-10-1 5-3 8-8 10z" fill="#e3c187"/><circle cx="22" cy="11" r="2.4" fill="#e3c187"/></svg>
+    <span>Zad</span>
+  </a>
+  <nav class="topnav">
+    <a href="#rewards">Rewards</a>
+    <a href="#activity">Activity</a>
+    <a href="#how">How it works</a>
+    <span class="member-chip">Nour H. · Silver</span>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="member">
+    <div class="member-card">
+      <div class="card-top">
+        <p class="card-brand">ZAD REWARDS</p>
+        <p class="card-tier" id="tierLabel">Silver</p>
+      </div>
+      <p class="card-points"><span id="pointsOut">1,840</span> <span class="card-unit">points</span></p>
+      <p class="card-name">Nour Hassan · member since March 2024</p>
+      <div class="progress">
+        <div class="progress-bar"><span id="progressFill" style="width:73%"></span></div>
+        <p class="progress-note" id="progressNote">660 points to Gold</p>
+      </div>
+    </div>
+    <div class="member-side">
+      <h1>Every bag of beans counts.</h1>
+      <p class="lede">One point for every 10 EGP spent in the shop or online, and 50 points for bringing a friend. Points buy what is on the shelf below, not discounts on shipping.</p>
+      <div class="referral">
+        <p class="ref-label">Your referral code</p>
+        <div class="ref-row">
+          <code id="refCode">NOUR-ZAD-24</code>
+          <button class="btn btn-ghost" type="button" id="copyRef">Copy</button>
+        </div>
+        <p class="fine" id="copyNote">A friend gets 100 points, you get 50 when they order.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rewards" id="rewards">
+    <div class="rewards-head">
+      <h2>What your points buy</h2>
+      <label class="toggle"><input type="checkbox" id="affordableOnly"> Only what I can redeem now</label>
+    </div>
+    <div class="reward-grid" id="rewardGrid"></div>
+  </section>
+
+  <section class="activity" id="activity">
+    <h2>Recent activity</h2>
+    <ul class="feed" id="feed"></ul>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How the points work</h2>
+    <div class="how-grid">
+      <div><h3>Earn</h3><p>1 point per 10 EGP in the shop, 2 points per 10 EGP online, and 50 points when a friend you referred places their first order.</p></div>
+      <div><h3>Tiers</h3><p>Bronze from the first point, Silver at 1,000, Gold at 2,500, Reserve at 6,000. Tiers are checked every three months and never go down mid-quarter.</p></div>
+      <div><h3>Spend</h3><p>Redeem at the counter or in the app. Points come off the bill before any other offer, and expire 24 months after they are earned.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<div class="modal" id="redeemModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="redeemTitle">
+    <p class="eyebrow">CONFIRM REDEMPTION</p>
+    <h2 id="redeemTitle">Redeem this reward?</h2>
+    <p class="redeem-line" id="redeemLine"></p>
+    <dl class="redeem-rows">
+      <div><dt>Cost</dt><dd id="redeemCost">—</dd></div>
+      <div><dt>Points after</dt><dd id="redeemAfter">—</dd></div>
+    </dl>
+    <div class="modal-actions">
+      <button class="btn btn-quiet" type="button" data-close-redeem>Not now</button>
+      <button class="btn btn-solid" type="button" id="confirmRedeem">Redeem</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <p>Zad is a fictional coffee roastery. The member, the points, the rewards and every price on this page were invented for a portfolio demo; nothing can be redeemed and no account exists.</p>
+  <p class="credit">Designed &amp; built by Eng Saber</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
